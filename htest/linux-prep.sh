@@ -3,7 +3,7 @@
 # 之后 htest/linux-boot.sh 分几棒把两份 Linux 起到 shell，htest/linux-box.sh 从那个断点接着跑。
 # 镜像取 to2610-kvc 钉住的那一份（LINUX_IMAGE 给了本机已有的、摘要对得上就不取），sw/linux-image.py 把设备树里的
 # 内存改成 24 MiB；两颗 KianV 共用它，Hazard3 与 PicoRV32 两个结点跑回声（htest/echo）。
-# 用法：linux-prep.sh <输出目录> <gf180mcu-kianv-rv32ima-sv32 仓> <to2610-kvc 仓>。已经跑过 ran asic 的，把输出目录给 CHIP_ASIC
+# 用法：linux-prep.sh <输出目录> <kianv-soc 仓> <to2610-kvc 仓>。已经跑过 ran asic 的，把输出目录给 CHIP_ASIC
 set -euo pipefail
 cd "$(dirname "$0")/.."
 O=$(realpath -m "$1")

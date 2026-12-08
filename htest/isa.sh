@@ -4,7 +4,7 @@
 #   0、1 号  KianV：黑盒仓的那一套（p 环境，rv32ui、um、ua、mi、si，加它自写的定向测试），0 号直接调它的 isa.sh
 #   2 号     Hazard3：p 环境，rv32ui、uc、um、ua、mi
 #   3 号     PicoRV32：没有机器态的 CSR，用 htest/isa/env-pico 的环境，rv32ui、uc、um、ua（A 扩展是协处理器补的）
-# 用法：isa.sh <输出目录> <编好的 Vtb 所在目录> <gf180mcu-kianv-rv32ima-sv32 仓（取它带的 riscv-tests）>
+# 用法：isa.sh <输出目录> <编好的 Vtb 所在目录> <kianv-soc 仓（取它带的 riscv-tests）>
 set -euo pipefail
 cd "$(dirname "$0")/.."
 O=$(realpath -m "$1")

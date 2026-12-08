@@ -12,7 +12,7 @@
 #   rtos    引导程序加 FreeRTOS，PicoRV32 跑一个不带 RTOS 的同口令程序
 #   echo    一个镜像里各结点搬各自的载荷
 # 两份 Linux 不在这里跑：htest/linux-prep.sh 备料，linux-boot.sh 分几棒起到 shell，linux-box.sh 从断点接着跑
-# 用法：chip.sh <输出目录> <gf180mcu-kianv-rv32ima-sv32 仓> <to2610-kvc 仓>。
+# 用法：chip.sh <输出目录> <kianv-soc 仓> <to2610-kvc 仓>。
 # 已经跑过 ran asic 的，把输出目录给 CHIP_ASIC
 set -euo pipefail
 cd "$(dirname "$0")/.."

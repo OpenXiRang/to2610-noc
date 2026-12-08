@@ -2,7 +2,7 @@
 # 拼出这一颗的源码树 build/src：黑盒仓拼好的那一份（KianV SoC，即 to2610-kvc 的那一颗）套上 patch/noc.patch
 #（四个结点：两颗 KianV、一颗 Hazard3、一颗 PicoRV32，四路仲裁，各结点自己的 CLINT 与串口，信箱与控制页），放进 Hazard3 与 PicoRV32 的源码、
 # bsc 把 box/NocBox.bsv 连同 noc 库编出来的 Verilog，与本仓 hwsrc 里的几个模块。上游子模块不动。
-# 用法：setup.sh <gf180mcu-kianv-rv32ima-sv32 仓> <hazard3 仓> <noc 仓> <picorv32 仓>
+# 用法：setup.sh <kianv-soc 仓> <hazard3 仓> <noc 仓> <picorv32 仓>
 set -euo pipefail
 cd "$(dirname "$0")/.."
 K=$(realpath "$1")

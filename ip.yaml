@@ -10,7 +10,7 @@ identity:
   category: soc
   subcategories:
   - riscv
-  ip_family: kianriscv
+  ip_family: kianv
   integration_profile: []
   maturity: simulated
 contract:
@@ -97,18 +97,18 @@ asic:
 tasks:
   src:
     desc: 拼源码树：黑盒仓拼好的那一份套上 patch/noc.patch，加 Hazard3、PicoRV32、bsc 编出来的信箱与网格、本仓 hwsrc 里的模块
-    run: bash htest/setup.sh {{dep.gf180mcu-kianv-rv32ima-sv32}} {{dep.hazard3}} {{dep.noc}} {{dep.picorv32}}
+    run: bash htest/setup.sh {{dep.kianv-soc}} {{dep.hazard3}} {{dep.noc}} {{dep.picorv32}}
   chip:
     desc: 出流片的 .v，在它上面跑整片测试
-    run: bash htest/chip.sh {{out}} {{dep.gf180mcu-kianv-rv32ima-sv32}} {{dep.to2610-kvc}}
+    run: bash htest/chip.sh {{out}} {{dep.kianv-soc}} {{dep.to2610-kvc}}
     timeout: 14400
   design-faults:
     desc: 把仲裁、信箱、各结点的 CLINT 与串口、中断的接线、KianV 与 PicoRV32 的原子访问、签名指令里的一处改错、重出 .v：四个结点一起跑的那五段测试里管这一处的那一句要红，二十二处
-    run: bash htest/design-faults.sh {{out}} {{dep.gf180mcu-kianv-rv32ima-sv32}} {{dep.to2610-kvc}}
+    run: bash htest/design-faults.sh {{out}} {{dep.kianv-soc}} {{dep.to2610-kvc}}
     timeout: 10800
   linux-prep:
     desc: 给两份 Linux 的接力备料：编仿真器，取 to2610-kvc 钉住的镜像、把设备树里的内存改成 24 MiB，连同两个回声拼成 Flash 镜像，放进 build/linux-run
-    run: bash htest/linux-prep.sh {{out}} {{dep.gf180mcu-kianv-rv32ima-sv32}} {{dep.to2610-kvc}}
+    run: bash htest/linux-prep.sh {{out}} {{dep.kianv-soc}} {{dep.to2610-kvc}}
     timeout: 3600
   linux-boot:
     desc: 接力的一棒：两颗 KianV 各起一份 Linux，各在自己的串口上起到 shell；用 linux-prep 备在 build/linux-run 的仿真器与镜像，跑满时限把断点交给下一棒
